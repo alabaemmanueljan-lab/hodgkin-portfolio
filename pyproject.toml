@@ -1,0 +1,16 @@
+[project]
+name = "neurodyn"
+version = "0.1.0"
+description = "Hodgkin-Huxley and FitzHugh-Nagumo neuron models: phase planes, bifurcations, adaptation"
+requires-python = ">=3.9"
+dependencies = ["numpy", "scipy", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["neurodyn"]
