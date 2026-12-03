@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamical Systems &amp; Single-Neuron Modeling</title>
+<meta name="description" content="Hodgkin–Huxley and FitzHugh–Nagumo neuron models from scratch in Python: phase planes, bifurcations, hysteresis, adaptation and bursting.">
+<style>
+:root{--bg:#fff;--fg:#1c2330;--muted:#5b6575;--card:#f4f6fa;--line:#dde2ea;--accent:#1f4e9c}
+@media (prefers-color-scheme:dark){:root{--bg:#12161d;--fg:#e6e9ef;--muted:#9aa4b5;--card:#1b212b;--line:#2b3340;--accent:#7fa8ee}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 .4rem}
+h2{font-size:1.3rem;margin:2.6rem 0 .6rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+p.lead{color:var(--muted);font-size:1.1rem;margin:.2rem 0 1.2rem}
+a{color:var(--accent)}
+.btns a{display:inline-block;margin:0 10px 8px 0;padding:8px 16px;border:1px solid var(--accent);border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem}
+.btns a.primary{background:var(--accent);color:var(--bg)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:1.4rem 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:1.35rem;color:var(--accent)}
+.stat span{color:var(--muted);font-size:.88rem}
+figure{margin:1.2rem 0}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+figcaption{color:var(--muted);font-size:.88rem;margin-top:.4rem}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:.88rem;line-height:1.5}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+ul{padding-left:1.2rem}
+footer{color:var(--muted);font-size:.85rem;margin-top:3rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Dynamical Systems &amp; Single-Neuron Modeling</h1>
+<p class="lead">Hodgkin–Huxley and FitzHugh–Nagumo neuron models implemented from scratch in Python, then analysed with phase planes, linear stability, bifurcation theory, and adaptation experiments.</p>
+<div class="btns">
+  <a class="primary" href="https://github.com/YOUR-USERNAME/YOUR-REPO">View code on GitHub</a>
+  <a href="https://github.com/YOUR-USERNAME/YOUR-REPO#reproduce">Reproduce the results</a>
+</div>
+
+<div class="stats">
+  <div class="stat"><b>I = 9.775</b><span>Hodgkin–Huxley Hopf bifurcation (µA/cm²)</span></div>
+  <div class="stat"><b>[6.26, 9.78]</b><span>bistable window: rest and spiking coexist</span></div>
+  <div class="stat"><b>0.3313 &amp; 1.4187</b><span>FitzHugh–Nagumo Hopf points</span></div>
+  <div class="stat"><b>7 spikes / ≈448 ms</b><span>bursting from a slow M-current (g<sub>M</sub> = 1.5, I = 20)</span></div>
+</div>
+
+<h2>1. FitzHugh–Nagumo: excitability and oscillation</h2>
+<p>The two-variable model <code>dv/dt = v − v³/3 − w + I</code>, <code>dw/dt = ε(v + a − bw)</code> is excitable at <code>I = 0</code>: small kicks decay, large kicks trigger a full excursion around the cubic nullcline. Increasing the input current moves the equilibrium through two Hopf bifurcations; the first one matches the analytic condition <code>v* = ±√(1 − εb)</code> and is followed by an abrupt, canard-type growth of the oscillation amplitude.</p>
+<figure><img src="figures/fhn_phase_planes.png" alt="FitzHugh–Nagumo phase planes for excitable and oscillatory regimes"><figcaption>Phase planes with nullclines, vector field and trajectories (left: excitable, right: limit cycle).</figcaption></figure>
+<figure><img src="figures/fhn_bifurcation.png" alt="FitzHugh–Nagumo bifurcation diagram in the input current"><figcaption>Bifurcation diagram: stable and unstable equilibria, limit-cycle extrema, and oscillation period.</figcaption></figure>
+
+<h2>2. Hodgkin–Huxley: threshold, phase plane, Class II behaviour</h2>
+<p>The four-dimensional conductance-based model shows all-or-none spikes (threshold near −58.5 mV) and a V–n phase plane whose reduced nullclines reproduce the geometry of the full-model limit cycle.</p>
+<figure><img src="figures/hh_dynamics.png" alt="Hodgkin–Huxley all-or-none spikes, gating variables and V–n phase plane"><figcaption>Top: all-or-none response and repetitive firing with gating variables. Bottom: reduced V–n phase plane with the projected full-model cycle.</figcaption></figure>
+<p>Linear stability gives a Hopf bifurcation at <b>I = 9.775 µA/cm²</b>. Sweeping the current down from the spiking state shows sustained firing persisting to <b>I ≈ 6.26</b>, so a stable rest state and a stable limit cycle coexist over a window of about 3.5 µA/cm². Firing starts at roughly 55 Hz, the signature of Class II excitability.</p>
+<figure><img src="figures/hh_bifurcation_fI.png" alt="Hodgkin–Huxley bifurcation diagram showing hysteresis and the f–I curve"><figcaption>Bifurcation diagram with hysteresis (top) and f–I curve for upward and downward current sweeps (bottom).</figcaption></figure>
+
+<h2>3. Adaptation and bursting from a slow M-current</h2>
+<p>Adding a slow potassium M-current produces spike-frequency adaptation: at <code>I = 20</code> with <code>g<sub>M</sub> = 1</code> the rate falls from 77.4 Hz to 62.7 Hz. For stronger M-current or weaker drive the neuron <b>bursts</b>: the slowly accumulating current pushes the effective drive below the bistable window, spiking stops, then resumes as the current decays. This is the slow–fast hysteresis-loop mechanism of square-wave bursting, and it follows directly from the bistability in section 2.</p>
+<figure><img src="figures/hh_adaptation.png" alt="Spike-frequency adaptation and bursting in Hodgkin–Huxley with M-current"><figcaption>Rate adaptation, bursting, M-current gate dynamics, and initial vs. steady-state f–I curves.</figcaption></figure>
+
+<h2>Method</h2>
+<ul>
+<li>Integration with <code>scipy.integrate.solve_ivp</code> (LSODA, rtol 1e-8), cross-checked against a hand-written RK4 with a fourth-order convergence test.</li>
+<li>Hopf points from Jacobian eigenvalues and root finding; limit cycles by simulation-based continuation (sweeping up, then down).</li>
+<li>Tests cover equilibria, the analytic FHN Hopf location, all-or-none thresholds, and numerical convergence.</li>
+<li>Limitation: simulation-based sweeps find stable branches only; unstable cycles would need a continuation package such as AUTO or BifurcationKit.</li>
+</ul>
+<pre><code>pip install -e ".[dev]"
+./run_all.sh</code></pre>
+
+<footer>References: Hodgkin &amp; Huxley (1952); FitzHugh (1961); Izhikevich, <i>Dynamical Systems in Neuroscience</i> (2007); Ermentrout &amp; Terman, <i>Mathematical Foundations of Neuroscience</i> (2010).</footer>
+</main>
+</body>
+</html>
